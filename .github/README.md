@@ -1,5 +1,7 @@
 # 입대까지 100일 · 우리동네 마트
 
+**테크권 presents**　·　직업 체험 시리즈 **1탄**
+
 [**🎮 게임 바로 시작**](https://techkwon.github.io/convenience-store-simulator/) · [첫 근무 안내](https://techkwon.github.io/convenience-store-simulator/guide/) · [교육적 활용](#교육적-활용) · [A4 수업 활동지](https://techkwon.github.io/convenience-store-simulator/guide/#activity)
 
 고등학교를 졸업한 다음 날, 스무 살 민재에게 입영통지서가 도착했습니다. 입대까지 남은 시간은 딱 100일. 동네 편의점에서 첫 아르바이트를 시작합니다.
@@ -31,6 +33,12 @@
 5. **마감해요.** 바닥에 물기가 있으면 안전 표지를 먼저 세우고 밀대로 문질러 닦습니다. 손님을 모두 응대하고 **오늘의 업무**를 마치면 정산 화면이 열립니다.
 
 ![딸기우유 뒷면의 바코드를 왼쪽 빨간 스캐너로 옮기는 실제 계산 화면](https://techkwon.github.io/convenience-store-simulator/guide/counter.jpg)
+
+## 다음 이야기 · 배달 라이더 체험
+
+타이틀 아래 **2탄 예고**를 누르면 포장 봉투를 든 민재와 가게 앞에 세워 둔 배달 스쿠터가 등장합니다. 화면을 끌어 둘러보고 **타이틀로**를 눌러 돌아오세요. 플레이 기록은 그대로 유지됩니다.
+
+직업 체험 시리즈 2탄에서는 배민·쿠팡이츠 같은 음식 배달 플랫폼을 이용하는 라이더의 하루를 다룰 예정입니다. 현재 1탄에서 볼 수 있는 장면은 예고편입니다.
 
 ## 교육적 활용
 

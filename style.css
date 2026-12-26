@@ -566,3 +566,43 @@ dialog output:empty{display:none}
  dialog[data-type=inventory] p{margin-block:8px;font-size:14px}
  dialog .dialog-title{font-size:14px}
 }
+
+/* 테크권 직업 체험 시리즈의 공통 시작 화면 */
+#splash{
+  --size:clamp(92px,36vmin,174px);
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+  width:100%;height:100%;border:0;border-radius:0;padding:0;overflow:hidden;
+  color:#eadfff;background:radial-gradient(ellipse 52vmin 52vmin at 50% 44%,#34224a 0%,#1b1222 52%,#08070c 100%);
+  transition:opacity .36s ease-in-out;cursor:pointer
+}
+#splash[hidden]{display:none}
+#splash:focus-visible{outline:none}
+#splash.leaving{opacity:0}
+.studio{display:grid;justify-items:center;align-items:center}
+.studio-mark{width:var(--size);aspect-ratio:1;position:relative;isolation:isolate}
+.studio-mark img{position:relative;display:block;width:100%;height:100%;border-radius:17%;box-shadow:0 0 0 3px #fff9ffed,0 0 44px #ac7eff7d}
+.studio-name{position:relative;display:flex;gap:.08em;margin-top:clamp(17px,4vmin,28px);line-height:1.1;font-size:clamp(28px,7vmin,46px);font-weight:900;letter-spacing:.01em;color:#e0d0ff;text-shadow:0 0 19px #a875ff73}
+.studio-caption{margin-top:7px;font-size:clamp(13px,2.9vmin,17px);line-height:1.3;font-weight:630;letter-spacing:.48em;padding-left:.48em;color:#c3afdc}
+.studio-skip{position:absolute;display:flex;align-items:center;gap:8px;right:max(4vw,env(safe-area-inset-right));bottom:max(18px,4vh,env(safe-area-inset-bottom));font-size:13px;font-weight:600;letter-spacing:.015em;color:#b7aacb}
+.studio-skip span{font-size:22px;line-height:1}
+#splash:focus-visible .studio-skip{color:#e1d9f0}
+@media(max-height:420px){#splash{--size:30vmin}.studio-skip{bottom:max(10px,env(safe-area-inset-bottom));font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .studio-mark img{animation:studio-logo .78s .08s cubic-bezier(.24,1.46,.35,1) both}
+ .studio-mark:before,.studio-mark:after{content:'';position:absolute;z-index:-1;inset:-10%;border-radius:50%;border:2px solid #b688ff;animation:studio-wave .94s .41s ease-out both}
+ .studio-mark:after{animation-delay:.55s;border-color:#ffa8d9;animation-duration:1.03s}
+ .studio-mark i{position:absolute;z-index:-1;top:50%;left:50%;width:12%;aspect-ratio:1;opacity:0;background:#caa0ff;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 37%);animation:studio-star 1.27s .42s cubic-bezier(.2,.65,.35,1) both}
+ .studio-mark i:nth-of-type(2n){width:16%;background:#ffd469;animation-delay:.48s}
+ .studio-mark i:nth-of-type(3n){background:#ff87bf}
+ .studio-mark i:nth-of-type(4n){background:#86dcff}
+ .studio-name span{animation:studio-type .42s .64s cubic-bezier(.23,1.45,.4,1) both}
+ .studio-name span:nth-child(2){animation-delay:.71s}
+ .studio-name span:nth-child(3){animation-delay:.78s}
+ .studio-caption{animation:studio-credit .56s .99s ease-out both}
+ .studio-skip{animation:studio-type .4s .4s ease-out both}
+ @keyframes studio-logo{from{opacity:0;transform:scale(.5) rotate(-10deg)}to{opacity:1;transform:none}}
+ @keyframes studio-wave{0%{transform:scale(.45);opacity:0}22%{opacity:.74}100%{transform:scale(1.95);opacity:0}}
+ @keyframes studio-star{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-20%) scale(.1)}42%{opacity:1}68%{opacity:1;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(var(--size)*-.89)) rotate(133deg)}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(var(--size)*-1.01)) rotate(185deg) scale(.13)}}
+ @keyframes studio-type{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ @keyframes studio-credit{from{opacity:0;transform:scaleX(1.5)}to{opacity:1;transform:none}}
+}

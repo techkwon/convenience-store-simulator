@@ -25,6 +25,7 @@
 #novel .shop-symbol{width:34px;height:30px;stroke:none;fill:none}
 .title-side{width:clamp(300px,min(37vw,61vh),540px);position:relative;margin-bottom:4.5vh;filter:drop-shadow(0 3px 7px #04091c55)}
 .brand{display:flex;gap:11px;align-items:center;font-weight:780;font-size:clamp(16px,1.36vw,24px);color:#ffefd0;letter-spacing:.055em}
+.brand strong{font-weight:840;display:inline-flex;align-items:center;font-size:.8em;background:#ffcd86;border-radius:6px;color:#342438;line-height:1.5;padding:1px 8px;letter-spacing:0}
 .brand:after{content:'';height:1px;width:72px;background:linear-gradient(90deg,#ffe2a673,transparent)}
 h1{margin:clamp(16px,3vh,42px) 0 clamp(22px,4.2vh,52px) -1.1%}
 .wordmark{display:block;width:100%;height:auto;stroke:none;stroke-width:0;fill:none;overflow:visible;filter:drop-shadow(0 5px 0 #311d3b82) drop-shadow(0 3px 16px #27111e60)}
@@ -158,7 +159,7 @@ h1{margin:clamp(16px,3vh,42px) 0 clamp(22px,4.2vh,52px) -1.1%}
  .title-side{width:min(77vw,320px);margin:0 0 5vh 2vw}
  .title-side h1{margin:13px 0 clamp(44px,10vh,134px) 0}
  .title-menu{width:min(252px,92%)}
- .brand{font-size:14px}
+ .brand{font-size:14px;gap:7px;white-space:nowrap}
  #novel .brand .shop-symbol{width:28px}
  #novel .menu-entry{font-size:16px;grid-template-columns:21px auto 1fr 11px;gap:9px;padding:0 12px;min-height:46px;height:clamp(46px,6.3vh,56px)}
  #novel .menu-entry .symbol{width:19px;height:19px}
@@ -230,7 +231,9 @@ h1{margin:clamp(16px,3vh,42px) 0 clamp(22px,4.2vh,52px) -1.1%}
  #novel .title-menu{width:min(246px,55vw);gap:3px}
  #novel .menu-entry{font-size:14px;min-height:39px;height:39px}
  #novel h1{margin:4px 0 8px}
- #novel .brand{display:none}
+ #novel .title-side h1{width:min(51vh,100%);margin:3px 0 7px}
+ #novel .brand{font-size:12px;gap:6px}
+ #novel .brand:after{display:none}
  #novel .story-text{font-size:14px;padding-block:12px 20px}
  #novel .shop-choices{padding-top:0;gap:6px}
  .shop-choices select{min-height:38px}
@@ -262,7 +265,7 @@ h1{margin:clamp(16px,3vh,42px) 0 clamp(22px,4.2vh,52px) -1.1%}
  #novel .menu-entry:disabled{background:#10183255}
 }
 @media(max-width:740px) and (orientation:portrait) and (max-height:640px){
- #novel .title-side{margin-bottom:21px;padding-top:13px}
+ #novel .title-side{margin-bottom:34px;padding-top:13px}
  #novel .title-side h1{width:min(67vw,227px);margin:12px 0 auto}
  #novel .title-menu{width:min(228px,83%);gap:4px}
  #novel .menu-entry{font-size:15px;gap:6px;grid-template-columns:18px auto 1fr 11px;white-space:nowrap}
@@ -381,8 +384,10 @@ h1{margin:clamp(16px,3vh,42px) 0 clamp(22px,4.2vh,52px) -1.1%}
  #novel .cast-pick{width:min(10.05vw,7vh);border-width:2px}
  #novel .cast-pick[aria-pressed=true]{box-shadow:0 0 0 3px #166957}
 }
-@media(max-width:360px) and (orientation:portrait){
+@media(max-width:380px) and (orientation:portrait){
  #novel .cast-button{padding-inline:8px}
+ #novel .brand .shop-symbol{display:none}
+ #novel .brand{font-size:13px;gap:5px}
  #novel .title-tools{top:12px}
  .cast-bio{padding-inline:4.2vw}
  .cast-list{gap:1vw}
@@ -527,4 +532,32 @@ h1{margin:clamp(16px,3vh,42px) 0 clamp(22px,4.2vh,52px) -1.1%}
 #novel .photo-theme .symbol{color:#ffcf76}
 @media(max-width:375px){
  #novel .photo-controls:has(.photo-theme) button{font-size:13px;gap:4px;padding-inline:7px}
+}
+
+/* 2탄은 타이틀에서 원하는 때만 열어 보는 3D 예고편이다. */
+#novel .preview-link{display:flex;align-items:center;gap:6px;min-height:42px;padding:0 2px;background:transparent;color:#ffdc9c;font-size:14px;font-weight:760;text-shadow:0 2px 6px #091837;white-space:nowrap}
+#novel .preview-link:hover{text-decoration:underline;text-underline-offset:4px}
+#novel .preview-link .symbol{width:14px}
+#novel[data-view=rider] .silhouette:after{background:linear-gradient(0deg,#090e20f5,#111735bb 15%,transparent 34%)}
+#novel[data-view=rider] .scene-inner{padding:0 4% max(3.8vh,16px)}
+.preview-copy{place-self:end center;text-align:center;color:#fffcf4;text-shadow:0 2px 8px #0f1227}
+.preview-copy span{font-size:clamp(13px,1.15vw,18px);color:#9bf2d4;letter-spacing:.075em}
+.preview-copy h2{font-size:clamp(32px,5.4vh,68px);letter-spacing:-.045em;font-weight:870;line-height:1.25;margin:5px 0}
+.preview-copy p{margin:0;color:#ffe6bc;font-size:clamp(15px,1.45vw,22px);line-height:1.45}
+@media(max-width:760px),(max-height:535px){
+ #novel .preview-link{min-height:36px;font-size:12px;gap:4px}
+ #novel .corner{white-space:nowrap}
+}
+@media(max-width:400px){
+ #novel .corner .saved{font-size:0}
+ #novel .corner .saved .symbol{font-size:16px}
+}
+@media(max-height:500px){
+ #novel[data-view=rider] .scene-inner{padding-bottom:9px}
+ .preview-copy h2{font-size:25px;margin:1px 0}
+ .preview-copy p,.preview-copy span{font-size:13px}
+}
+@media(max-width:620px) and (max-height:400px) and (orientation:landscape){
+ #novel[data-view=title] .corner{gap:7px}
+ #novel .title-menu{width:min(228px,48vw)}
 }

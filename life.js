@@ -207,7 +207,7 @@ export function makeLife(start,mail){
     const resume=!started?'이야기 시작':c.phase==='ending'?'마지막 이야기':c.phase==='fired'?'근무 기록':'이어하기'
     const open=unlocked(c)
     const entry=(id,pic,label,meta,locked=false)=>b(id,icon(pic)+'<span>'+label+'</span><small>'+meta+'</small>'+icon('next'),'menu-entry',locked)
-    present('title','dusk','<div class="title-side"><div class="brand">'+storeMark+'우리동네 마트</div>'+
+    present('title','dusk','<div class="title-side"><div class="brand">'+storeMark+'직업 체험 시리즈 <strong>1탄</strong></div>'+
       '<h1 aria-label="입대까지 100일"><span class="wordmark-name">입대까지 100일</span>'+logo+'</h1>'+
       '<div class="title-menu" role="group" aria-label="게임 모드">'+
       entry('story',started?'book':'play',resume,started?c.day+'일차':'')+
@@ -215,7 +215,8 @@ export function makeLife(start,mail){
       entry('gallery','book','엔딩 수첩',c.ends.length+' / 4')+
       entry('manager',open?'key':'lock','점장 자유 모드',open?'3년 후':'엔딩 4개 필요',!open)+'</div></div>'+
       '<div class="title-tools">'+b('cast',icon('people')+'동네 사람들','listen cast-button')+b('listen',icon('tune')+'<span>주제곡 듣기</span>','listen song-button')+'</div>'+
-      '<div class="corner">'+inboxButton(mail)+'<span class="key-guide"><kbd>↑</kbd><kbd>↓</kbd> 이동　<kbd>Enter</kbd> 선택</span>'+
+      '<div class="corner">'+inboxButton(mail)+b('rider',icon('play')+'2탄 예고','preview-link')+
+      '<span class="key-guide"><kbd>↑</kbd><kbd>↓</kbd> 이동　<kbd>Enter</kbd> 선택</span>'+
       (started&&canSave?'<span class="saved">'+icon('check')+' 자동 저장됨</span>':'')+'</div>')
     if(guideLink){
       guideLink.innerHTML=icon('book')+'게임 방법'
@@ -390,6 +391,11 @@ export function makeLife(start,mail){
     play('grab')
     if((screen==='cast'||screen==='group')&&id!=='title')return cast.click(id)
     switch(id){
+      case 'rider':
+        present('rider','rider','<div class="scene-top">'+b('title',icon('back')+'타이틀로','skip')+'</div>'+
+          '<div class="preview-copy"><span>직업 체험 시리즈 2탄 · 미리보기</span><h2>배달 라이더 체험</h2>'+
+          '<p>“포장 나왔어요!” 이번에는 가게 밖에서 만나요.</p></div>')
+        break
       case 'cast':cast.open();break
       case 'title':back();break
       case 'story':

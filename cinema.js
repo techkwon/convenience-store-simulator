@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.js'
 import {buildRoom} from './room.js'
 import {buildStreet} from './street.js'
+import {riderPreview} from './rider-preview.js'
 import {makeStudio} from './people.js'
 import {makeOwner} from './customers.js'
 import {makeMinjae} from './minjae.js'
@@ -471,6 +472,7 @@ function build(kind){
   else{
     const street=buildStreet(scene,time)
     if(kind==='group'||kind==='festival')action=photograph(scene,kind==='festival')
+    else if(kind==='rider')action=riderPreview(scene)
     else if(kind==='rest')action=rest(scene)
     else if(kind==='friends')action=meeting(scene)
     else if(kind==='manager')action=ownerScene(scene,street)
@@ -605,7 +607,7 @@ export function cinema(root){
   }
   function rotate(x,y){
     const detail=root.dataset.angle==='close'&&['study','save'].includes(root.dataset.back)
-    const max=(cut==='read'||cut==='group'||detail) ? .15 : root.classList.contains('picture') ? .74 : .36
+    const max=(cut==='read'||cut==='group'||cut==='rider'||detail) ? .15 : root.classList.contains('picture') ? .74 : .36
     if(cut==='cast')root.dataset.rotated='true'
     orbit=cut==='cast'?x:T.MathUtils.clamp(x,-max,max)
     rise=cut==='cast'?0:T.MathUtils.clamp(y,-.19,.42)

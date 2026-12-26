@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>입대까지 100일 | 3D 편의점 알바 시뮬레이션</title>
+<title>테크권 presents · 입대까지 100일 | 3D 편의점 알바 시뮬레이션</title>
 <meta name="description" content="입대 전 100일, 민재의 첫 편의점 알바를 체험하세요. 손님이 고른 상품을 계산하고 빈 매대를 채우며 가게를 지켜 보세요. 월급을 어떻게 쓰느냐에 따라 네 가지 결말이 펼쳐집니다.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#142536">
+<meta name="author" content="TechKwon">
 <meta name="application-name" content="입대까지 100일">
 <meta name="apple-mobile-web-app-title" content="입대까지 100일">
 <link rel="canonical" href="https://techkwon.github.io/convenience-store-simulator/">
@@ -15,18 +16,18 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="우리동네 마트">
 <meta property="og:url" content="https://techkwon.github.io/convenience-store-simulator/">
-<meta property="og:title" content="입대까지 100일 | 3D 편의점 알바 시뮬레이션">
+<meta property="og:title" content="테크권 presents · 입대까지 100일 | 3D 편의점 알바 시뮬레이션">
 <meta property="og:description" content="입대 전 100일, 민재의 첫 편의점 알바를 체험하세요. 손님이 고른 상품을 계산하고 빈 매대를 채우며 가게를 지켜 보세요. 월급을 어떻게 쓰느냐에 따라 네 가지 결말이 펼쳐집니다.">
 <meta property="og:image" content="https://techkwon.github.io/convenience-store-simulator/social/cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="우리동네 마트 앞에서 초록색 앞치마를 입고 손을 흔드는 민재와 입대까지 100일 로고">
+<meta property="og:image:alt" content="테크권 presents · 입대까지 100일 로고와 우리동네 마트 앞에서 손을 흔드는 민재">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="입대까지 100일 | 3D 편의점 알바 시뮬레이션">
+<meta name="twitter:title" content="테크권 presents · 입대까지 100일 | 3D 편의점 알바 시뮬레이션">
 <meta name="twitter:description" content="입대 전 100일, 민재의 첫 편의점 알바를 체험하세요. 손님이 고른 상품을 계산하고 빈 매대를 채우며 가게를 지켜 보세요. 월급을 어떻게 쓰느냐에 따라 네 가지 결말이 펼쳐집니다.">
 <meta name="twitter:image" content="https://techkwon.github.io/convenience-store-simulator/social/cover.jpg">
-<meta name="twitter:image:alt" content="우리동네 마트 앞에서 초록색 앞치마를 입고 손을 흔드는 민재와 입대까지 100일 로고">
+<meta name="twitter:image:alt" content="테크권 presents · 입대까지 100일 로고와 우리동네 마트 앞에서 손을 흔드는 민재">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
@@ -44,6 +45,8 @@
   ],
   "@id": "https://techkwon.github.io/convenience-store-simulator/#game",
   "name": "입대까지 100일",
+  "author": {"@type":"Person","name":"테크권","alternateName":"TechKwon"},
+  "isPartOf": {"@type":"CreativeWorkSeries","name":"테크권 직업 체험 시리즈"},
   "alternateName": "입대까지 100일 · 우리동네 마트",
   "url": "https://techkwon.github.io/convenience-store-simulator/",
   "description": "입대 전 100일, 민재의 첫 편의점 알바를 체험하세요. 손님이 고른 상품을 계산하고 빈 매대를 채우며 가게를 지켜 보세요. 월급을 어떻게 쓰느냐에 따라 네 가지 결말이 펼쳐집니다.",
@@ -84,10 +87,10 @@
 <script type="importmap" id="site-modules">
 {
   "imports": {
-    "./life.js": "./life.js?v=town-2",
+    "./life.js": "./life.js?v=series-1",
     "./shoppers.js": "./shoppers.js?v=town-2",
     "./people.js": "./people.js?v=town-2",
-    "./cinema.js": "./cinema.js?v=town-2",
+    "./cinema.js": "./cinema.js?v=series-1",
     "./notes.js": "./notes.js?v=town-2",
     "./postbox.js": "./postbox.js?v=town-2"
   }
@@ -95,11 +98,11 @@
 </script>
 <link rel="modulepreload" href="vendor/three.core.js">
 <link rel="modulepreload" href="vendor/three.module.js">
-<link rel="modulepreload" href="life.js?v=town-2">
-<link rel="modulepreload" href="cinema.js?v=town-2">
+<link rel="modulepreload" href="life.js?v=series-1">
+<link rel="modulepreload" href="cinema.js?v=series-1">
 <link rel="modulepreload" href="world.js">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="story.css?v=town-2">
+<link rel="stylesheet" href="style.css?v=series-1">
+<link rel="stylesheet" href="story.css?v=series-1">
 <link rel="stylesheet" href="postbox.css?v=town-2">
 </head>
 <body>
@@ -134,5 +137,55 @@
 <dialog aria-labelledby="dialogTitle"></dialog>
 </div>
 <section id="novel" lang="ko" tabindex="-1" hidden></section>
-<script type="module" src="main.js?v=town-2"></script>
+<button id="splash" type="button" hidden aria-label="테크권 presents · 건너뛰기">
+  <span class="studio" aria-hidden="true">
+    <span class="studio-mark">
+      <img src="art/techkwon.jpg" width="460" height="460" alt="" draggable="false" fetchpriority="high">
+    </span>
+    <span class="studio-name"><span>테</span><span>크</span><span>권</span></span>
+    <span class="studio-caption" lang="en">presents</span>
+  </span>
+  <span class="studio-skip">건너뛰기 <span aria-hidden="true">›</span></span>
+</button>
+<script>
+  // 게임이 준비되는 동안 한 번만 재생한다. 로딩이 길어질 때도 안내와 도움말을 가리지 않는다.
+  {
+    const splash = document.getElementById('splash')
+    const menu = document.getElementById('novel')
+    const loading = document.getElementById('startup')
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const mark = splash.querySelector('.studio-mark')
+    if (!still) {
+      for (const i of [0,1,2,3,5,6,7]) {
+        const star = document.createElement('i')
+        star.style.setProperty('--angle', (i * 45 + (i % 2 ? 9 : 0)) + 'deg')
+        mark.append(star)
+      }
+    }
+    menu.inert = loading.inert = true
+    splash.hidden = false
+    splash.focus({preventScroll:true})
+    const finish = () => {
+      clearTimeout(timer)
+      document.removeEventListener('keydown', skipKey, true)
+      splash.remove()
+      menu.inert = loading.inert = false
+      if (!menu.hidden) menu.focus({preventScroll:true})
+    }
+    function skipKey(event) {
+      if (!['Enter',' ','Escape'].includes(event.key)) return
+      event.preventDefault()
+      event.stopPropagation()
+      finish()
+    }
+    splash.addEventListener('click', finish, {once:true})
+    document.addEventListener('keydown', skipKey, true)
+    let timer = setTimeout(() => {
+      if (still) return finish()
+      splash.classList.add('leaving')
+      timer = setTimeout(finish, 380)
+    }, still ? 1100 : 2300)
+  }
+</script>
+<script type="module" src="main.js?v=series-1"></script>
 </body></html>
