@@ -81,13 +81,26 @@
   }
 }
 </script>
+<script type="importmap" id="site-modules">
+{
+  "imports": {
+    "./life.js": "./life.js?v=town-2",
+    "./shoppers.js": "./shoppers.js?v=town-2",
+    "./people.js": "./people.js?v=town-2",
+    "./cinema.js": "./cinema.js?v=town-2",
+    "./notes.js": "./notes.js?v=town-2",
+    "./postbox.js": "./postbox.js?v=town-2"
+  }
+}
+</script>
 <link rel="modulepreload" href="vendor/three.core.js">
 <link rel="modulepreload" href="vendor/three.module.js">
-<link rel="modulepreload" href="life.js">
-<link rel="modulepreload" href="cinema.js">
+<link rel="modulepreload" href="life.js?v=town-2">
+<link rel="modulepreload" href="cinema.js?v=town-2">
 <link rel="modulepreload" href="world.js">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="story.css?v=town-2">
+<link rel="stylesheet" href="postbox.css?v=town-2">
 </head>
 <body>
 <section id="startup" aria-labelledby="intro-name">
@@ -121,5 +134,5 @@
 <dialog aria-labelledby="dialogTitle"></dialog>
 </div>
 <section id="novel" lang="ko" tabindex="-1" hidden></section>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=town-2"></script>
 </body></html>

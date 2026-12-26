@@ -194,6 +194,7 @@ export function makeShoppers(scene,changed=(_kind)=>{},makeProduct=product){
     if(a.role==='blocked'){
       move(a,pos.x,pos.z,Math.sign(a.pick.from.x)*.34,dt)
       if(nextProduct(market,a.person)?.number){
+        a.person.waitedFor=a.person.blocked
         a.person.blocked=null
         choose(a)
         notice='resumed'

@@ -358,9 +358,64 @@ function ownerScene(scene,street){
   }
 }
 
+// 가게 차양에 단 전구와 배경 장식은 인물 사진에도 함께 찍힌다.
+function partyLights(scene){
+  const rng=randomSeed(100)
+  const colors=['#ffd261','#ff8b83','#73ffe2','#fff2b6','#bca5ff']
+  const points=[]
+  for(let i=0;i<57;i++){
+    const x=i/56
+    points.push(vec(-2.2+8.4*x,2.79-.28*Math.abs(sin(x*PI*3)),1.03))
+  }
+  const cable=piece(scene,new T.TubeGeometry(new T.CatmullRomCurve3(points),105,.011,5,false),'#2b293a',0,0,0)
+  cable.castShadow=false
+  const bulb=new T.SphereGeometry(.057,14,10)
+  const caps=new T.CylinderGeometry(.024,.028,.075,8)
+  const glass=colors.map(color=>new T.MeshBasicMaterial({color}))
+  const lamp=new T.MeshBasicMaterial({color:'#1d2f37'})
+  const card=document.createElement('canvas')
+  card.width=card.height=128
+  const ctx=card.getContext('2d'),r=ctx.createRadialGradient(64,64,0,64,64,64)
+  r.addColorStop(0,'#fff');r.addColorStop(.29,'#ffffff62');r.addColorStop(1,'#ffffff00')
+  ctx.fillStyle=r;ctx.fillRect(0,0,128,128)
+  const map=new T.CanvasTexture(card)
+  const glows=colors.map(color=>new T.SpriteMaterial({map,color,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.6}))
+  for(let i=0;i<points.length;i+=2){
+    const {x,y,z}=points[i],shade=(i/2)%colors.length
+    at(scene,new T.Mesh(caps,lamp),x,y-.035,z)
+    at(scene,new T.Mesh(bulb,glass[shade]),x,y-.117,z)
+    at(scene,new T.Sprite(glows[shade]),x,y-.115,z+.02).scale.setScalar(.43)
+  }
+  at(scene,new T.PointLight('#ff9756',4.4,7),-.72,2.6,3.3)
+  at(scene,new T.PointLight('#8edaff',3.2,6),4.72,2.1,3.7)
+  at(scene,new T.DirectionalLight('#ffefe4',.84),.5,1.38,3)
+  const count=172
+  const flakes=new T.InstancedMesh(new T.PlaneGeometry(.023,.057),new T.MeshBasicMaterial({side:T.DoubleSide}),count)
+  const seed=Array.from({length:count},(_,i)=>{
+    flakes.setColorAt(i,new T.Color(colors[i%colors.length]))
+    return {x:1.9+(rng()-.5)*7.8,y:rng()*4.6,z:.48+rng()*2.78,phase:rng()*PI*2,rate:.48+rng()*.43}
+  })
+  scene.add(flakes)
+  flakes.frustumCulled=false
+  const particle=new T.Object3D()
+  return t=>{
+    for(const [i,{x,y,z,phase,rate}] of seed.entries()){
+      const height=4.6-((y+t*rate)%4.6)
+      const drift=phase+t*1.9
+      particle.position.set(x+.2*sin(drift),height,z+.13*cos(drift))
+      particle.rotation.set(sin(drift)*1.25,phase+t*2.15,phase+t*1.6)
+      particle.scale.setScalar(smooth(height,0,.32)*(1-smooth(height,3.11,3.66)))
+      particle.updateMatrix()
+      flakes.setMatrixAt(i,particle.matrix)
+    }
+    flakes.instanceMatrix.needsUpdate=true
+  }
+}
+
 // 인물 수첩의 기념사진. 휴대폰을 세우면 양쪽 손님이 뒤로 서서 두 줄이 된다.
-function photograph(scene){
-  const team=[3,2,1,'owner','hero',0,4,5].map(id=>{
+function photograph(scene,festival=false){
+  const celebrate=festival?partyLights(scene):null
+  const team=[3,2,1,'owner','hero',0,4,5].map((id,i)=>{
     const hero=id==='hero'?avatar(scene,'apron'):null
     const root=typeof id==='number'?customer(id):hero?hero.root:makeOwner()
     if(!hero)scene.add(root)
@@ -371,9 +426,17 @@ function photograph(scene){
       snack.position.set(-.041,.013,.003)
       hero.handR.add(snack)
     }
-    return {root,hero,head:root.getObjectByName('head')}
+    const head=root.getObjectByName('head')
+    if(festival){
+      const cap=piece(head,new T.ConeGeometry(.084,.205,14),['#ff7170','#5ad6c6','#8a85eb','#f6a833'][i%4],.076,.298,-.025)
+      cap.rotation.z=-.3
+      piece(cap,new T.SphereGeometry(.024,10,7),'#fff3bc',0,.101,0)
+      piece(cap,new T.TorusGeometry(.078,.009,6,20),'#ffedaa',0,-.087,0).rotation.x=PI/2
+    }
+    return {root,hero,head}
   })
   return (t,_cut,vertical)=>{
+    celebrate?.(t)
     const narrow=vertical||innerWidth/innerHeight<1.24
     const positions=narrow?[-1.48,-1.095,-.54,-.37,.37,.20,1.095,1.32]:[-2.51,-1.82,-1.13,-.406,.32,1.079,1.777,2.47]
     for(const [i,{root,hero,head}] of team.entries()){
@@ -381,13 +444,13 @@ function photograph(scene){
       const behind=i===0||i===2||i===5||i===7
       const z=narrow?(behind?1.04:2.86):2.52-.049*x*x
       const angle=Math.atan2(-x,6.2-z)
-      const wave=i===0||i===3||i===5?.86+.112*sin(t*2.08+i):0
+      const wave=(i===0||i===3||i===5) ? .86+.112*sin(t*2.08+i) : 0
       const pitch=narrow?(behind?-.304:-.42):.044
       root.position.set(1.89+x,0,z)
       root.rotation.y=angle+.084*cos(i*1.21)
-      if(hero)hero.animate(t,{smile:1,pitch,yaw:-.035,right:[.049,.873,.309],left:[-.057,.873,.312]})
+      if(hero)hero.animate(t,{smile:1,pitch,talk:festival?.73:0,yaw:-.035,right:[.049,.873,.309],left:[-.057,.873,.312]})
       else{
-        root.userData.animate(t+i*.27,false,{wave,watch:i===7?.86:i===2?.48:0,smile:1,look:-.234*cos(i*1.21),gaze:-.16*sin(i)})
+        root.userData.animate(t+i*.27,false,{wave,talk:festival?.28+.22*sin(i+t*1.6):0,watch:i===7?.86:i===2?.48:0,smile:1,look:-.234*cos(i*1.21),gaze:-.16*sin(i)})
         head.rotation.x=pitch+.018*cos(t*1.57+i)
       }
     }
@@ -400,14 +463,14 @@ function build(kind){
   if(kind==='cast')return makeStudio()
   const scene=new T.Scene()
   const inside=['letter','study','save'].includes(kind)
-  const time=kind==='letter'||kind==='manager'?'morning':kind==='study'||kind==='rest'?'night':'dusk'
+  const time=kind==='letter'||kind==='manager'?'morning':kind==='study'||kind==='rest'||kind==='festival'?'night':'dusk'
   skyline(scene,time)
   light(scene,time,inside)
   let action,ground
   if(inside)action=room(scene,kind)
   else{
     const street=buildStreet(scene,time)
-    if(kind==='group')action=photograph(scene)
+    if(kind==='group'||kind==='festival')action=photograph(scene,kind==='festival')
     else if(kind==='rest')action=rest(scene)
     else if(kind==='friends')action=meeting(scene)
     else if(kind==='manager')action=ownerScene(scene,street)
@@ -587,7 +650,7 @@ export function cinema(root){
     const blob=await new Promise(resolve=>canvas.toBlob(resolve))
     if(!blob)return false
     const link=document.createElement('a')
-    link.download='우리동네-마트.png'
+    link.download=root.dataset.back==='festival'?'우리동네-축제.png':'우리동네-마트.png'
     link.href=URL.createObjectURL(blob)
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),5000)

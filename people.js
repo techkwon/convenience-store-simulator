@@ -44,7 +44,7 @@ const outfits=['apron','street','shirt']
 const button=(id,text,cls='')=>'<button data-life="'+id+'" class="'+cls+'">'+text+'</button>'
 const counter=n=>String(n).padStart(2,'0')
 
-export function album(root,theatre,present){
+export function album(root,theatre,present,mail){
   let selected=0,outfit=0,close=true,line=0
   const find=q=>root.querySelector(q)
   const size=profiles.length
@@ -99,9 +99,12 @@ export function album(root,theatre,present){
     },1400)
   }
   function click(id){
-    if(id==='group'){
-      present('group','group','<div class="photo-controls">'+button('cast-return',icon('back')+'인물 수첩','skip')+
-        '<span>'+icon('move')+'끌어서 시점 조절</span>'+button('snapshot',icon('camera')+'사진 저장','skip')+'</div>')
+    if(id==='group'||id==='festival'&&mail.complete){
+      const night=id==='festival'
+      const switcher=mail.complete?button(night?'group':'festival',icon(night?'sun':'spark')+(night?'노을 사진':'축제 사진'),'skip photo-theme'):
+        '<span>'+icon('move')+'끌어서 시점 조절</span>'
+      present('group',night?'festival':'group','<div class="photo-controls">'+button('cast-return',icon('back')+'인물 수첩','skip')+
+        switcher+button('snapshot',icon('camera')+'사진 저장','skip')+'</div>')
       return
     }
     if(id==='snapshot')return savePhoto()

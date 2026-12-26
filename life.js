@@ -1,5 +1,6 @@
 import {icon,logo,storeMark,portrait} from './ui.js'
 import {album} from './people.js'
+import {inboxButton} from './notes.js'
 import {cinema} from './cinema.js'
 import {DAILY_PAY,CHOICES,ENDINGS,CAREER_KEY,createCareer,parseCareer,finishDay,spend,restart,unlocked,managerDay} from './career.js'
 import {GOODS,SHIFTS,orderFor,total} from './game.js'
@@ -109,14 +110,14 @@ export function restoreInventory(market,snapshot,day){
     row.initial=row.back.length+shelfCount(row)
   }
 }
-export function makeLife(start){
+export function makeLife(start,mail){
   const root=document.getElementById('novel'),game=document.getElementById('arcade')
   let theatre
   try{theatre=cinema(root)}catch(error){
     console.warn('WebGL 2를 초기화할 수 없습니다.',error)
     return null
   }
-  const cast=album(root,theatre,present)
+  const cast=album(root,theatre,present,mail)
   const guideLink=document.getElementById('play-guide')
   const music=new Audio()
   music.preload='none'
@@ -214,8 +215,8 @@ export function makeLife(start){
       entry('gallery','book','엔딩 수첩',c.ends.length+' / 4')+
       entry('manager',open?'key':'lock','점장 자유 모드',open?'3년 후':'엔딩 4개 필요',!open)+'</div></div>'+
       '<div class="title-tools">'+b('cast',icon('people')+'동네 사람들','listen cast-button')+b('listen',icon('tune')+'<span>주제곡 듣기</span>','listen song-button')+'</div>'+
-      '<div class="corner"><span class="key-guide"><kbd>↑</kbd><kbd>↓</kbd> 이동　<kbd>Enter</kbd> 선택</span>'+
-      (started&&canSave?'<span>'+icon('check')+' 자동 저장됨</span>':'')+'</div>')
+      '<div class="corner">'+inboxButton(mail)+'<span class="key-guide"><kbd>↑</kbd><kbd>↓</kbd> 이동　<kbd>Enter</kbd> 선택</span>'+
+      (started&&canSave?'<span class="saved">'+icon('check')+' 자동 저장됨</span>':'')+'</div>')
     if(guideLink){
       guideLink.innerHTML=icon('book')+'게임 방법'
       root.querySelector('.corner').prepend(guideLink)
@@ -253,7 +254,7 @@ export function makeLife(start){
       stats()+branch+
       line((Math.ceil(day/25)*25)+'일차 예상 월급',funds(25*DAILY_PAY+c.bonus))+
       '<small class="pay-add">누적 기본급 '+funds(c.pending)+' · 수당 +'+funds(c.bonus)+'</small>'+
-      '<small class="policy">하루 40,000원　·　실수 3회 이상 신뢰 −1　·　신뢰 0이면 해고</small>',
+      '<small class="policy">게임 일급 40,000원 · 실수 3회 이상 신뢰 −1 · 신뢰 0이면 해고</small>',
       go('duty','출근하기')+b('absence','무단결근','plain risk')+home()))
   }
   function openDay(manager=false){
@@ -271,7 +272,7 @@ export function makeLife(start){
 
   function choice(){
     const cycle=(Math.floor(c.day/25)+1)*25
-    const message=c.day>=76?'가장 많이 고른 항목이 결말을 정해요. 동점이면 마지막 선택이 우선이에요.':'지출은 지갑에서 빠지고, 수당은 다음 월급에 더해져요.'
+    const message=c.day>=76?'가장 많이 고른 항목이 결말을 정해요. 동점이면 마지막 선택이 우선이에요.':'이 게임에서는 지출에 따라 다음 월급에 수당이 붙어요.'
     const votes=c.day>=76?'<div class="progress-votes">'+CHOICES.map(x=>x.name+' '+c.log.slice(c.checkpoint.log.length).filter(step=>step===x.id).length).join('　')+'</div>':''
     present('choice','letter',pad('퇴근 후　·　'+c.day+'일차','오늘 번 돈은 어디에 쓸까?',
       stats()+'<p>'+message+'</p>'+votes+line(cycle+'일차 예상 월급',funds(25*DAILY_PAY+c.bonus))+
@@ -327,7 +328,7 @@ export function makeLife(start){
     else finale()
   }
 
-  function end(s){
+  function end(s,delivery){
     if(today?.market!==s.market||report)return
     const day=s.day
     const sales=s.receipts.reduce((n,ticket)=>n+ticket.paid,0)
@@ -343,7 +344,7 @@ export function makeLife(start){
       save()
       present('profit','manager',pad('점장 영업일지　·　'+day+'일차','오늘의 순이익 '+funds(profit),
         '<div class="daily-summary">'+journal+'</div>'+line('매출',funds(sales))+line('상품 원가',funds(cost))+line('추천 판매 비용',funds(today.displayCost))+
-        line('누적 순이익',funds(c.shop.profit))+'<small>가상 원가는 상품 정가의 55%예요. 영업일 제한은 없어요.</small>',
+        line('누적 순이익',funds(c.shop.profit))+'<small>가상 원가는 상품 정가의 55%예요. 영업일 제한은 없어요.</small>'+delivery,
         shopChoices()+home()))
       return
     }
@@ -357,8 +358,8 @@ export function makeLife(start){
       line('통장에 들어온 월급',funds(report.pay)):line('오늘 쌓인 기본급',funds(report.earned))+line('다음 급여 누적',funds(c.pending+c.bonus))
     present('report','dusk',pad('퇴근　·　'+day+' / 100일',report.pay?'월급이 들어왔다':'오늘도 수고했어요',
       '<div class="daily-summary">'+journal+'</div>'+stats()+salary+
-      '<p>'+(report.warning?'일반 실수 3회 이상으로 신뢰가 1 내려갔어요. 내일은 차근차근 다시 해 봐요.':
-        report.trustDelta?'성실한 근무로 신뢰가 1 회복됐어요.':'내일을 위해 앞치마를 정리했다.')+'</p>',
+      (report.warning?'<p>일반 실수 3회 이상으로 신뢰가 1 내려갔어요. 내일은 차근차근 다시 해 봐요.</p>':
+       report.trustDelta?'<p>성실한 근무로 신뢰가 1 회복됐어요.</p>':delivery?'':'<p>내일을 위해 앞치마를 정리했다.</p>')+delivery,
       go('continue',c.phase==='ending'?'입대 전날 밤':c.phase==='choice'?'지출 선택':'다음 날')+home()))
   }
   function back(){

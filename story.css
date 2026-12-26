@@ -480,3 +480,51 @@ h1{margin:clamp(16px,3vh,42px) 0 clamp(22px,4.2vh,52px) -1.1%}
  #novel .cast-bar h2{font-size:15px}
  #novel .cast-bar h2 svg{display:none}
 }
+
+/* 우편함은 메인 메뉴와 근무 마감에서 자발적으로 연다. */
+#novel .corner .open-mail{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 4px;background:transparent;color:#fff3ce;font-size:14px;font-weight:750;text-shadow:0 2px 5px #0b132a}
+#novel .open-mail b{color:#aff6db;font-size:.92em;letter-spacing:.02em}
+#novel .open-mail .sym-mail{color:#ffd087}
+#novel .open-mail:hover span{text-decoration:underline;text-underline-offset:4px}
+#arcade dialog[data-type=summary] .delivery,#novel .paper .delivery{
+ display:flex;align-items:center;justify-content:flex-start;width:100%;gap:11px;margin:13px 0 8px;padding:9px 12px;border:1.5px solid #efc98e;
+ color:#1c413e;background:linear-gradient(112deg,#fff0ca,#fff5dd);font-weight:720;border-radius:11px;text-align:left;
+ box-shadow:0 2px #c5884d25
+}
+#arcade dialog[data-type=summary] .delivery:hover,#novel .paper .delivery:hover{background:#ffe5af}
+.delivery img{width:44px;height:44px;background:#ffda9a;border:1.5px solid #fff7e4;border-radius:50%}
+.delivery>span{flex:1;min-width:0}
+.delivery>span b,.delivery>span small{display:block;line-height:1.35}
+.delivery>span b{font-size:16px;font-weight:790}
+#novel .delivery>span small,.delivery>span small{font-size:12px;color:#8e471c;font-weight:690;margin-bottom:2px}
+.delivery .sym-mail{color:#9a4718;transform:rotate(-10deg)}
+.delivery .sym-next{width:13px}
+@media(max-width:760px),(max-height:535px){
+ #novel .corner .open-mail{min-height:36px;font-size:12px;gap:5px}
+ #novel .corner{gap:13px}
+ #novel .corner .key-guide{display:none}
+ #novel .corner .saved{font-size:11px}
+}
+@media(max-width:375px) and (orientation:portrait){
+ #novel .corner{gap:8px;bottom:1px}
+ #novel .corner .saved{font-size:0}
+ #novel .corner .saved .symbol{font-size:16px}
+}
+@media(max-height:535px) and (orientation:landscape){
+ #novel .corner{bottom:2px;left:auto;right:3%}
+ #novel .corner .saved{font-size:0}
+ #novel .corner .saved .symbol{font-size:16px}
+}
+@media(min-width:535px) and (max-height:620px){
+ #arcade dialog[data-type=summary] button.delivery{grid-column:1;grid-row:4;font-size:14px;padding:5px 9px;margin:0}
+}
+@media(max-width:540px),(max-height:620px){
+ .delivery img{width:34px;height:34px}
+ .delivery .sym-mail{display:none}
+ .delivery>span b{font-size:14px}
+}
+#novel .photo-controls .photo-theme{background:#124f50ed;color:#fff6dd;border-color:#fbdb96}
+#novel .photo-theme .symbol{color:#ffcf76}
+@media(max-width:375px){
+ #novel .photo-controls:has(.photo-theme) button{font-size:13px;gap:4px;padding-inline:7px}
+}

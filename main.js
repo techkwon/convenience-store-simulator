@@ -1,5 +1,7 @@
 import {icon,portrait} from './ui.js'
 import {makeLife} from './life.js'
+import {mailbox,newLetter} from './notes.js'
+import {openPostbox} from './postbox.js'
 import {alerts,canClose,dailyPlans,idleLoad,initialStock,openMarket,priorityStock,shipment} from './market.js'
 import {GOODS,SHIFTS,EVENTS,makeState,total,mission,pendingEvent,eventAnswer,complete} from './game.js'
 import {chooseGift,requestParcel,collectParcel,shuffle,personasFor,pack,lift,arrive,place,extraRequest,readBarcode,registerPayment,tenderType} from './hands.js'
@@ -9,7 +11,11 @@ import {controls} from './interaction.js'
 import {enable,toggle,play} from './sound.js'
 import {$,money,button,primary,hint,hud,dock,talk,bubble,statusQueue,stockPlace,inventoryList,updateInventory,countFlash,purchaseDetails} from './hud.js'
 
-const modal=$('dialog')
+const modal=$('#arcade dialog')
+const mail=mailbox({
+  getItem:key=>localStorage.getItem(key),
+  setItem:(key,value)=>localStorage.setItem(key,value)
+})
 $('#help').innerHTML=icon('help')
 $('#sound').innerHTML=icon('volume')+icon('muted')
 document.querySelectorAll('button[data-key]').forEach(key=>{key.innerHTML=icon('next')})
@@ -37,6 +43,7 @@ function show(type,title,content){
   const symbol=({details:'receipt',inventory:'box',help:'help',event:'alert',summary:'star',leave:'home'})[type]||'alert'
   const art=type==='summary'?portrait('apron'):icon(symbol)
   modal.innerHTML='<div class="dialog-title"><span>'+art+'</span><h2 id="dialogTitle">'+title+'</h2></div>'+content+'<output role="status"></output>'
+  if(type==='summary')modal.querySelector('[data-action=next]').autofocus=true
   if(!modal.open)modal.showModal()
   modal.scrollTop=0
   shop?.pauseInput()
@@ -79,6 +86,11 @@ function arrival(){
   if(regular&&!s.order.promo)s.speech=regular
   else if(s.shift===1&&s.served===1)s.speech='밖에 비가 쏟아져요. 바닥 조심하세요!'
   else if(s.shift===2&&s.served===3)s.speech='축제 불빛이 참 예쁘죠?'
+  const waited=s.market.people[s.served].waitedFor
+  if(waited){
+    s.speech=GOODS[waited].name+' 채워 주셔서 고마워요! 덕분에 사 가네요.'
+    shop.shoppers.react('happy')
+  }
   s.request=s.deck.find(event=>event.after===s.served)
   if(s.request){
     s.request.event=SURPRISES.find(event=>event.id===s.request.id)
@@ -143,12 +155,13 @@ function refresh(move=false){
   if(s.place==='pos')chat(s.speech)
   if(complete(s)&&canClose(s)&&!s.pickup&&!s.spill&&!s.request&&(!s.claim||s.claim.done)){
     play('done')
-    if(s.mode!=='practice')return life.end(s)
+    const delivery=newLetter(mail,s)
+    if(s.mode!=='practice')return life.end(s,delivery)
     show('summary',shift().name+' 완료!',
       '<p class="points">'+icon('star')+s.score.toLocaleString('ko-KR')+'점 누적</p><div class="daily-summary">'+
         '<span>'+icon('people')+'손님 '+s.served+'명</span><span>'+icon('spark')+'요청 '+s.requests+'건</span><span>'+icon('shelf')+'진열 '+s.market.replenished+'개</span></div>'+
       '<p class="result">상품 '+s.receipts.reduce((sum,r)=>sum+r.packed.length,0)+'개 전달 · 증정품 '+s.receipts.filter(r=>r.reserved).length+'개 보관</p>'+
-      '<p>'+(s.shift===2?'세 근무를 모두 마쳤어요. 다음에는 어떤 손님을 만날까요?':s.shift===0?'다음에는 냉장고와 택배도 맡아요. 손님이 물건을 더 가져올 수 있어요.':'다음은 저녁 러시아워! 손님을 응대하며 축제 주문도 챙겨요.')+'</p>'+
+      (delivery||'<p>'+(s.shift===2?'세 근무를 모두 마쳤어요. 다음에는 어떤 손님을 만날까요?':s.shift===0?'다음에는 냉장고와 택배도 맡아요. 손님이 물건을 더 가져올 수 있어요.':'다음은 저녁 러시아워! 손님을 응대하며 축제 주문도 챙겨요.')+'</p>')+
       primary(s.shift===2?'다시 출근':'다음 근무','next')+button('타이틀로','home'))
   }
 }
@@ -226,7 +239,7 @@ function transfer(key,target){
   if(kind==='item'&&target==='scanner')return processScan(index)
   if(kind==='prop'&&target==='return'){
     if(index!==s.request.answer)return retry('손님이 말한 특징을 다시 확인해요.')
-    const response=s.request.event.thanks
+    const response=s.market.people[s.served].waitedFor?'물건도 채워 주시고 제 부탁까지! 고마워요.':s.request.event.thanks
     const souvenir=s.request.event.items[index].name
     memories.set(s.personas[s.served],'또 왔어요! 지난번 '+souvenir+' 고마웠어요.')
     s.requests++;s.request=null;play('done')
@@ -360,6 +373,12 @@ function schedule(){
   }
 }
 function action(e){
+  const sender=e.target.closest('button[data-note]')
+  if(sender){
+    play('grab')
+    openPostbox(mail.entries(),sender.dataset.note)
+    return
+  }
   const key=e.target.closest('button')?.dataset.action
   if(!key)return
   const [a,b]=key.split('-')
@@ -463,7 +482,7 @@ function enter(level,score,config){
 // 간판·포장·금액은 최초 3D 장면을 만들 때 문자까지 한 번에 그린다.
 try{await document.fonts.load('900 16px Town','우리동네 마트')}
 catch{console.warn('내장 글꼴을 열지 못해 기기의 기본 글꼴로 표시합니다.')}
-life=makeLife(enter)
+life=makeLife(enter,mail)
 if(life)$('#startup').remove()
 else{
   $('#startup').classList.add('unavailable')
