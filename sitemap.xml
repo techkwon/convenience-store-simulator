@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://techkwon.github.io/convenience-store-simulator/</loc>
+    <image:image><image:loc>https://techkwon.github.io/convenience-store-simulator/social/cover.jpg</image:loc></image:image>
+    <image:image><image:loc>https://techkwon.github.io/convenience-store-simulator/social/square.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://techkwon.github.io/convenience-store-simulator/guide/</loc>
+    <image:image><image:loc>https://techkwon.github.io/convenience-store-simulator/guide/shelf.jpg</image:loc></image:image>
+    <image:image><image:loc>https://techkwon.github.io/convenience-store-simulator/guide/counter.jpg</image:loc></image:image>
+  </url>
+</urlset>

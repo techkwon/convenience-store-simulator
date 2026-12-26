@@ -1,0 +1,18 @@
+{
+  "name": "입대까지 100일 · 우리동네 마트",
+  "short_name": "입대까지 100일",
+  "description": "민재의 첫 편의점 알바를 통해 계산, 재고 관리, 손님 응대를 경험하는 3D 직업 체험 게임",
+  "lang": "ko-KR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#142536",
+  "background_color": "#142536",
+  "categories": ["games", "education", "simulation"],
+  "icons": [
+    {"src":"icons/icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"icons/icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+    {"src":"icons/maskable-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}

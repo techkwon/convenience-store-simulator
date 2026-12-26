@@ -1,0 +1,8 @@
+@font-face{font-family:Town;src:url('../vendor/PretendardVariable.woff2') format("woff2");font-weight:45 920;font-display:swap}
+body{margin:0;background:#fff9e9;color:#16383c;font:540 18px/1.72 Town,sans-serif;word-break:keep-all;border-top:6px solid #16846c}
+main{max-width:800px;margin:auto;padding:40px 6vw 72px}
+a{color:#126854;text-underline-offset:.27em;font-weight:740}
+h1,h2{letter-spacing:-.04em;line-height:1.2;margin:1.5em 0 .5em;font-weight:840}
+h1{font-size:clamp(36px,6vw,66px);margin-top:.7em}
+img{width:100%;height:auto;border-radius:14px;margin-top:12px}
+.start{display:inline-block;background:#106c5a;color:white;border-radius:12px;padding:12px 24px;text-decoration:none;margin-top:20px}
